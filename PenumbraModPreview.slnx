@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="PenumbraModPreview.Core/PenumbraModPreview.Core.csproj" />
+  <Project Path="PenumbraModPreview/PenumbraModPreview.csproj" />
+  <Project Path="PenumbraModPreview.Tests/PenumbraModPreview.Tests.csproj" />
+</Solution>

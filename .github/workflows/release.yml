@@ -1,0 +1,81 @@
+name: Release Plugin
+
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Install .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Download Dalamud
+        run: |
+          Invoke-WebRequest -Uri https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile latest.zip
+          Expand-Archive -Force latest.zip "$env:AppData\XIVLauncher\addon\Hooks\dev"
+      - name: Build and test
+        run: |
+          dotnet build PenumbraModPreview.slnx --configuration Release
+          dotnet test --project PenumbraModPreview.Tests/PenumbraModPreview.Tests.csproj --configuration Release
+      - name: Locate package
+        id: package
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem -Path PenumbraModPreview/PenumbraModPreview/bin -Recurse -Filter latest.zip | Select-Object -First 1
+          if (-not $zip) { throw 'Could not find latest.zip' }
+          $manifest = Get-Content (Join-Path $zip.DirectoryName 'PenumbraModPreview.json') -Raw | ConvertFrom-Json
+          $version = $manifest.AssemblyVersion
+          $name = "PenumbraModPreview-$version.zip"
+          Copy-Item $zip.FullName $name
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "zipName=$name" >> $env:GITHUB_OUTPUT
+      - name: Switch to main for subscription update
+        shell: pwsh
+        run: |
+          git fetch origin main
+          git checkout main
+      - name: Update repo.json
+        shell: pwsh
+        run: |
+          $repo = "${{ github.repository }}"
+          $tag = "${{ github.ref_name }}"
+          $version = "${{ steps.package.outputs.version }}"
+          $zipName = "${{ steps.package.outputs.zipName }}"
+          $repoUrl = "https://github.com/$repo"
+          $download = "$repoUrl/releases/download/$tag/$zipName"
+          $json = Get-Content repo.json -Raw | ConvertFrom-Json
+          $entry = $json[0]
+          $entry.RepoUrl = $repoUrl
+          $entry.AssemblyVersion = $version
+          $entry.DownloadLinkInstall = $download
+          $entry.DownloadLinkUpdate = $download
+          $entry.Changelog = "Release $tag"
+          $json | ConvertTo-Json -Depth 20 -AsArray | Set-Content repo.json -Encoding utf8
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Penumbra Mod Preview ${{ steps.package.outputs.version }}
+          files: |
+            ${{ steps.package.outputs.zipName }}
+            repo.json
+          generate_release_notes: true
+      - name: Commit updated repo.json
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repo.json
+          if (git diff --cached --quiet) { exit 0 }
+          git commit -m "chore: update repo.json for ${{ github.ref_name }}"
+          git push origin main

@@ -1,0 +1,25 @@
+[
+  {
+    "Author": "Penumbra Mod Preview contributors",
+    "Name": "Penumbra Mod Preview",
+    "InternalName": "PenumbraModPreview",
+    "AssemblyVersion": "0.1.0.0",
+    "Description": "Hover a mod row or sub-option in Penumbra to preview its animation or outfit. Animation mods play a looping four-angle key-bone stick-figure preview; model, texture and outfit mods render their actual meshes, materials and textures in four angles using the current Penumbra options, including transparent materials, IMC submeshes, texture-option raw texture views and local preview image priority. Nothing is equipped and the character is not modified.",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 15,
+    "Punchline": "Hover a mod row in Penumbra to preview its animation or outfit.",
+    "RepoUrl": "https://github.com/EvelynnMoringStar/PenumbraModPreview",
+    "Tags": [
+      "penumbra",
+      "preview",
+      "animation",
+      "model",
+      "ui"
+    ],
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadLinkInstall": "https://github.com/EvelynnMoringStar/PenumbraModPreview/releases/download/v0.1.0.0/PenumbraModPreview-0.1.0.0.zip",
+    "DownloadLinkUpdate": "https://github.com/EvelynnMoringStar/PenumbraModPreview/releases/download/v0.1.0.0/PenumbraModPreview-0.1.0.0.zip",
+    "Changelog": "Initial release: mod-list row hover overviews, looping PAP stick-figure animation, and mannequin + original texture effect cards for non-animation mods."
+  }
+]

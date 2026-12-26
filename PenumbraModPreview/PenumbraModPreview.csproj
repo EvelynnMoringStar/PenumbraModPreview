@@ -1,0 +1,18 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <Author>Penumbra Mod Preview contributors</Author>
+    <Name>Penumbra Mod Preview</Name>
+    <Punchline>Hover a mod row in Penumbra to preview its animation or outfit.</Punchline>
+    <Description>Adds whole-mod hover overviews to Penumbra's mod list. Animation mods play a looping key-bone stick-figure preview (GIF style) sampled from their PAP files. Model, texture and outfit mods render their actual meshes and textures in the background into a cached four-angle effect image using the mod's currently selected options, with material color sets and alpha transparency, and unresolved body materials shown as a neutral mannequin. Nothing is equipped and the character is not modified.</Description>
+    <Tags>penumbra;preview;animation;model;ui</Tags>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PenumbraModPreview.Core\PenumbraModPreview.Core.csproj" />
+  </ItemGroup>
+</Project>
