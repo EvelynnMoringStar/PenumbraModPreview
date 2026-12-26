@@ -20,6 +20,6 @@
     "IsTestingExclusive": false,
     "DownloadLinkInstall": "https://github.com/EvelynnMoringStar/PenumbraModPreview/releases/download/v0.1.0.0/PenumbraModPreview-0.1.0.0.zip",
     "DownloadLinkUpdate": "https://github.com/EvelynnMoringStar/PenumbraModPreview/releases/download/v0.1.0.0/PenumbraModPreview-0.1.0.0.zip",
-    "Changelog": "Initial release: mod-list row hover overviews, looping PAP stick-figure animation, and mannequin + original texture effect cards for non-animation mods."
+    "Changelog": "Release v0.1.0.0"
   }
 ]
