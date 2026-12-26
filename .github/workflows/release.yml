@@ -31,7 +31,7 @@ jobs:
         id: package
         shell: pwsh
         run: |
-          $zip = Get-ChildItem -Path PenumbraModPreview/PenumbraModPreview/bin -Recurse -Filter latest.zip | Select-Object -First 1
+          $zip = Get-ChildItem -Path PenumbraModPreview/bin -Recurse -Filter latest.zip | Select-Object -First 1
           if (-not $zip) { throw 'Could not find latest.zip' }
           $manifest = Get-Content (Join-Path $zip.DirectoryName 'PenumbraModPreview.json') -Raw | ConvertFrom-Json
           $version = $manifest.AssemblyVersion
